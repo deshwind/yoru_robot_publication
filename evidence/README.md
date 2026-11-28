@@ -2328,3 +2328,63 @@ Requested by the user on 28 Nov ("Fix the check").
     at most a frame in a few first windows, with no decision changed. This is not verifiable.
 - [`check_noise_replay_gaps.py`](../evaluation/scripts/check_noise_replay_gaps.py) keeps the old
   one-record-per-stamp alignment on purpose, to reproduce and document the 58 values.
+
+### Paper results regenerated from the recorded runs (2026-11-28)
+
+**Decision.** On 28 Nov the user chose to take the paper's results from the recorded 300 runs rather
+than from the original runs, as recommended for two reasons:
+- Every analysis can be re-run from the archived recordings, whereas the original recordings are lost.
+- The Phase C variants were run under WSL2 with the same code fingerprint as seeds 3–19 (`7310e62f04ee1977`),
+  so pairing them with the recorded baseline removes the platform difference (native Ubuntu vs WSL2)
+  from that comparison.
+
+The original results in `evaluation/results/` (tables, figures, `phase_c/`) are kept unchanged; they are
+the reference that the recorded runs are compared with.
+
+**How.**
+- [`metrics_recorded.csv`](../evaluation/results/baseline_wsl/analyses/metrics_recorded.csv): the 300 runs of
+  `metrics_300.csv` under one tag (`recorded`), with the original run set kept in a `run_set` column.
+  `summarise.py` computes per tag, and `make_figures.py` takes one tag, so without this the two run sets
+  would be summarised separately.
+- Commands (from the repository root, `R=evaluation/results/baseline_wsl/analyses`):
+  - `summarise.py --metrics $R/metrics_recorded.csv --outdir $R` → `tables.md`, `tables.tex`,
+    `outcomes.csv`, `rates.csv`, `continuous.csv`;
+  - `make_figures.py --metrics $R/metrics_recorded.csv --sensitivity $R/sensitivity --out $R/figures --tag recorded`
+    → `figures/fig1`–`fig4`;
+  - `phase_c_summary.py --baseline $R/metrics_300.csv --outdir $R/phase_c` → `phase_c/stats.csv`,
+    `summary.md`, `summary.tex`, `figures/`. The two options are new; with the defaults the script
+    reproduces the committed `evaluation/results/phase_c/` exactly (checked: `stats.csv` and `summary.tex`
+    byte-identical). `--help` no longer runs the script.
+- `check_actor_placement.py` on `manifest_300.csv`: 300 valid runs, 0 with people not in the scene.
+
+**What changes against the original results.**
+- **Outcomes and rates: identical.** All 15 rows of `outcomes.csv` and all 92 rows of `rates.csv`
+  (counts, shares and Wilson intervals) are the same.
+- **Continuous statistics** (270 scenario × metric rows, the same n in every row). Largest change of a
+  scenario median:
+
+| Metric | Largest change of a scenario median | Note |
+|---|---|---|
+| Confirmation, detection→intervention and compliance latency | 0.1 s | |
+| Navigation time | 0.06 s | |
+| Violation duration | 0.1 s | |
+| Path length, minimum robot–person distance, stop-back distance | 0.034 m | |
+| Escalation depth, warnings delivered, step-back distance | 0 | |
+| Planner updates | 1 | means up to 1.15 higher (G, I, J) |
+| CCTV detector rate | 0.29 Hz | scenario C: 4.45 Hz against 4.16 Hz; every other scenario within 0.06 Hz |
+| Real-time factor | 0.10 | median of all runs 0.86 against 0.91 |
+
+- **Nav2 recovery behaviours:** 10 recorded runs had at least one, against 2 of the 300 original runs:
+  6 of the 45 reproduction runs (one continuous batch without cool-downs; up to 4 in repro B-C7/2) and 4 of
+  the 255 new runs (gentle sessions). None changed an outcome, and the navigation times of these runs are
+  within 0.3 s of the original. Like the duplicate camera stamps, this is more frequent under load.
+- **Phase C (paired with the recorded baseline): the same conclusions.** Every outcome, escalation depth,
+  changed-pair count and exact paired p-value is identical (H: 10 of 10 pairs changed for every variant,
+  p = 0.00195; C and A: no change, p = 1). What moves:
+  - H, baseline median distance driven: 1.36 m (was 1.38 m against the original). `hold_s1` and `both`
+    still drive 0.00 m in every run.
+  - C and A, outcome-time difference from the baseline: medians −0.10 to 0.00 s (were −0.15 to +0.10 s);
+    largest per mode and scenario 0.2–1.0 s (were 0.7–1.1 s).
+
+Outputs: [`evaluation/results/baseline_wsl/analyses/`](../evaluation/results/baseline_wsl/analyses/)
+(`tables.md`, `tables.tex`, `figures/`, `phase_c/`).

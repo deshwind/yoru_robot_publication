@@ -1,0 +1,271 @@
+tag,scenario,metric,label,unit,n,mean,sd,median,q1,q3,min,max,ci_low,ci_high
+recorded,A,confirmation_latency,Confirmation latency,s,20,0.9400,0.1231,0.9000,0.9000,0.9000,0.9000,1.3000,0.9000,1.0000
+recorded,A,detection_to_intervention,Detection to intervention,s,20,5.0100,0.0308,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0250
+recorded,A,navigation_time,Navigation time,s,20,23.4633,0.1253,23.4719,23.4059,23.5176,23.2377,23.7069,23.4105,23.5163
+recorded,A,path_length,Path length (S2),m,20,5.8434,0.0182,5.8418,5.8300,5.8581,5.7997,5.8675,5.8353,5.8509
+recorded,A,plan_updates,Plan updates (S2),,20,25.2000,0.5231,25.0000,25.0000,25.0000,25.0000,27.0000,25.0000,25.4500
+recorded,A,nav_recoveries,Nav2 recoveries (S2),,20,0.0500,0.2236,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.1500
+recorded,A,compliance_latency,Compliance latency,s,20,29.0000,0.1622,29.0000,28.8750,29.0250,28.8000,29.4000,28.9350,29.0700
+recorded,A,violation_duration,Violation duration,s,20,34.0100,0.1651,34.0000,33.9500,34.0500,33.8000,34.4000,33.9400,34.0800
+recorded,A,termination_latency,Termination latency,s,20,9.8000,0.0000,9.8000,9.8000,9.8000,9.8000,9.8000,9.8000,9.8000
+recorded,A,stop_back_distance,Stop-back distance,m,20,2.0159,0.3654,2.1887,1.6948,2.2895,1.4366,2.5053,1.8592,2.1685
+recorded,A,min_distance,Min robot-violator distance,m,20,2.0098,0.3652,2.1836,1.6879,2.2815,1.4361,2.4981,1.8516,2.1645
+recorded,A,min_distance_any_person,Min robot-person distance,m,20,2.0098,0.3652,2.1836,1.6879,2.2815,1.4361,2.4981,1.8521,2.1646
+recorded,A,step_back_distance,Step-back distance,m,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,A,min_scan_range,Min lidar range (S2-S3),m,20,0.6430,0.0185,0.6394,0.6360,0.6502,0.6018,0.6852,0.6353,0.6512
+recorded,A,escalation_depth,Escalation depth,,20,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000
+recorded,A,warnings_delivered,Warnings delivered,,20,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000
+recorded,A,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9991,0.0075,5.0000,5.0000,5.0000,4.9764,5.0118,4.9956,5.0021
+recorded,A,rtf,Real-time factor,,20,0.8456,0.0189,0.8485,0.8460,0.8562,0.7760,0.8630,0.8363,0.8522
+recorded,A-V,confirmation_latency,Confirmation latency,s,20,1.0000,0.2224,0.9000,0.9000,0.9250,0.8000,1.7000,0.9150,1.1050
+recorded,A-V,detection_to_intervention,Detection to intervention,s,20,5.0150,0.0366,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0300
+recorded,A-V,navigation_time,Navigation time,s,20,23.5105,0.1353,23.4788,23.4418,23.5609,23.3147,23.9112,23.4585,23.5734
+recorded,A-V,path_length,Path length (S2),m,20,5.8496,0.0183,5.8490,5.8429,5.8605,5.8109,5.8937,5.8418,5.8575
+recorded,A-V,plan_updates,Plan updates (S2),,20,25.3000,0.7327,25.0000,25.0000,25.0000,25.0000,27.0000,25.0000,25.6000
+recorded,A-V,nav_recoveries,Nav2 recoveries (S2),,20,0.2000,0.4104,0.0000,0.0000,0.0000,0.0000,1.0000,0.0500,0.4000
+recorded,A-V,compliance_latency,Compliance latency,s,20,29.0050,0.1849,29.0000,28.9000,29.0250,28.7000,29.4000,28.9300,29.0850
+recorded,A-V,violation_duration,Violation duration,s,20,34.0200,0.1852,34.0000,33.9750,34.0500,33.7000,34.4000,33.9449,34.1000
+recorded,A-V,termination_latency,Termination latency,s,20,9.7950,0.0224,9.8000,9.8000,9.8000,9.7000,9.8000,9.7850,9.8000
+recorded,A-V,stop_back_distance,Stop-back distance,m,20,2.0173,0.3658,2.2048,1.7058,2.2795,1.4284,2.4721,1.8597,2.1727
+recorded,A-V,min_distance,Min robot-violator distance,m,20,2.0114,0.3640,2.1993,1.7029,2.2720,1.4218,2.4638,1.8571,2.1652
+recorded,A-V,min_distance_any_person,Min robot-person distance,m,20,2.0114,0.3640,2.1993,1.7029,2.2720,1.4218,2.4638,1.8528,2.1634
+recorded,A-V,step_back_distance,Step-back distance,m,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,A-V,min_scan_range,Min lidar range (S2-S3),m,20,0.6358,0.0179,0.6421,0.6247,0.6469,0.6025,0.6711,0.6281,0.6433
+recorded,A-V,escalation_depth,Escalation depth,,20,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000
+recorded,A-V,warnings_delivered,Warnings delivered,,20,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000
+recorded,A-V,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9944,0.0208,5.0000,4.9883,5.0000,4.9115,5.0118,4.9844,5.0012
+recorded,A-V,rtf,Real-time factor,,20,0.8454,0.0156,0.8505,0.8460,0.8562,0.8120,0.8600,0.8385,0.8516
+recorded,B,confirmation_latency,Confirmation latency,s,0,,,,,,,,,
+recorded,B,detection_to_intervention,Detection to intervention,s,0,,,,,,,,,
+recorded,B,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,B,path_length,Path length (S2),m,0,,,,,,,,,
+recorded,B,plan_updates,Plan updates (S2),,0,,,,,,,,,
+recorded,B,nav_recoveries,Nav2 recoveries (S2),,0,,,,,,,,,
+recorded,B,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,B,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,B,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,B,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,B,min_distance,Min robot-violator distance,m,0,,,,,,,,,
+recorded,B,min_distance_any_person,Min robot-person distance,m,0,,,,,,,,,
+recorded,B,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,B,min_scan_range,Min lidar range (S2-S3),m,0,,,,,,,,,
+recorded,B,escalation_depth,Escalation depth,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,B,warnings_delivered,Warnings delivered,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,B,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9843,0.0515,5.0000,5.0000,5.0000,4.7735,5.0042,4.9587,4.9994
+recorded,B,rtf,Real-time factor,,20,0.8591,0.0421,0.8735,0.8688,0.8762,0.7130,0.8830,0.8390,0.8738
+recorded,B-C7,confirmation_latency,Confirmation latency,s,20,2.0900,0.8908,1.9000,1.3000,2.7500,1.1000,3.7000,1.7300,2.4900
+recorded,B-C7,detection_to_intervention,Detection to intervention,s,20,5.0200,0.0410,5.0000,5.0000,5.0000,5.0000,5.1000,5.0050,5.0400
+recorded,B-C7,navigation_time,Navigation time,s,20,23.5020,0.0916,23.5059,23.4209,23.5663,23.3776,23.6744,23.4637,23.5413
+recorded,B-C7,path_length,Path length (S2),m,20,5.8502,0.0219,5.8487,5.8342,5.8690,5.8139,5.8866,5.8410,5.8597
+recorded,B-C7,plan_updates,Plan updates (S2),,20,25.9000,3.0591,25.0000,25.0000,25.0000,25.0000,38.0000,25.0000,27.4500
+recorded,B-C7,nav_recoveries,Nav2 recoveries (S2),,20,0.2000,0.8944,0.0000,0.0000,0.0000,0.0000,4.0000,0.0000,0.6000
+recorded,B-C7,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,B-C7,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,B-C7,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,B-C7,stop_back_distance,Stop-back distance,m,20,2.0089,0.3678,2.1953,1.7085,2.2638,1.4010,2.4853,1.8517,2.1660
+recorded,B-C7,min_distance,Min robot-violator distance,m,20,2.0026,0.3660,2.1857,1.7059,2.2608,1.3969,2.4833,1.8446,2.1556
+recorded,B-C7,min_distance_any_person,Min robot-person distance,m,20,2.0026,0.3660,2.1857,1.7059,2.2608,1.3969,2.4833,1.8468,2.1580
+recorded,B-C7,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,B-C7,min_scan_range,Min lidar range (S2-S3),m,20,0.6333,0.0131,0.6358,0.6256,0.6425,0.6055,0.6550,0.6278,0.6388
+recorded,B-C7,escalation_depth,Escalation depth,,20,4.0000,0.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000
+recorded,B-C7,warnings_delivered,Warnings delivered,,20,4.0000,0.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000
+recorded,B-C7,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9603,0.1563,5.0000,5.0000,5.0000,4.3028,5.0100,4.8858,5.0007
+recorded,B-C7,rtf,Real-time factor,,20,0.8407,0.0569,0.8595,0.8490,0.8638,0.6480,0.8750,0.8133,0.8606
+recorded,C,confirmation_latency,Confirmation latency,s,20,0.9400,0.1273,0.9000,0.9000,0.9000,0.8000,1.3000,0.8950,1.0000
+recorded,C,detection_to_intervention,Detection to intervention,s,20,5.0150,0.0366,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0300
+recorded,C,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,C,path_length,Path length (S2),m,20,3.3792,0.3457,3.2333,3.1222,3.4403,3.0755,4.0965,3.2414,3.5347
+recorded,C,plan_updates,Plan updates (S2),,20,15.0500,2.0384,14.0000,13.7500,16.2500,13.0000,20.0000,14.2000,15.9500
+recorded,C,nav_recoveries,Nav2 recoveries (S2),,20,0.1000,0.3078,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.2500
+recorded,C,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,C,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,C,termination_latency,Termination latency,s,20,7.8950,0.0510,7.9000,7.9000,7.9000,7.7000,8.0000,7.8700,7.9150
+recorded,C,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,C,min_distance,Min robot-violator distance,m,20,6.7738,0.5232,7.1403,6.3064,7.1826,5.9850,7.4034,6.5502,6.9958
+recorded,C,min_distance_any_person,Min robot-person distance,m,20,6.7738,0.5232,7.1403,6.3064,7.1826,5.9850,7.4034,6.5468,6.9948
+recorded,C,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,C,min_scan_range,Min lidar range (S2-S3),m,20,0.9926,0.1936,1.0546,0.9093,1.1556,0.6273,1.2089,0.9064,1.0704
+recorded,C,escalation_depth,Escalation depth,,20,2.0000,0.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000
+recorded,C,warnings_delivered,Warnings delivered,,20,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+recorded,C,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.4337,0.0898,4.4463,4.4154,4.4604,4.1857,4.5662,4.3928,4.4707
+recorded,C,rtf,Real-time factor,,20,0.8003,0.0511,0.8245,0.7978,0.8292,0.6760,0.8390,0.7768,0.8201
+recorded,D,confirmation_latency,Confirmation latency,s,0,,,,,,,,,
+recorded,D,detection_to_intervention,Detection to intervention,s,0,,,,,,,,,
+recorded,D,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,D,path_length,Path length (S2),m,0,,,,,,,,,
+recorded,D,plan_updates,Plan updates (S2),,0,,,,,,,,,
+recorded,D,nav_recoveries,Nav2 recoveries (S2),,0,,,,,,,,,
+recorded,D,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,D,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,D,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,D,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,D,min_distance,Min robot-violator distance,m,0,,,,,,,,,
+recorded,D,min_distance_any_person,Min robot-person distance,m,0,,,,,,,,,
+recorded,D,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,D,min_scan_range,Min lidar range (S2-S3),m,0,,,,,,,,,
+recorded,D,escalation_depth,Escalation depth,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,D,warnings_delivered,Warnings delivered,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,D,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9879,0.0263,5.0000,4.9895,5.0000,4.8992,5.0084,4.9757,4.9975
+recorded,D,rtf,Real-time factor,,20,0.8615,0.0265,0.8735,0.8605,0.8760,0.7820,0.8820,0.8491,0.8717
+recorded,E,confirmation_latency,Confirmation latency,s,0,,,,,,,,,
+recorded,E,detection_to_intervention,Detection to intervention,s,0,,,,,,,,,
+recorded,E,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,E,path_length,Path length (S2),m,0,,,,,,,,,
+recorded,E,plan_updates,Plan updates (S2),,0,,,,,,,,,
+recorded,E,nav_recoveries,Nav2 recoveries (S2),,0,,,,,,,,,
+recorded,E,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,E,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,E,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,E,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,E,min_distance,Min robot-violator distance,m,0,,,,,,,,,
+recorded,E,min_distance_any_person,Min robot-person distance,m,0,,,,,,,,,
+recorded,E,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,E,min_scan_range,Min lidar range (S2-S3),m,0,,,,,,,,,
+recorded,E,escalation_depth,Escalation depth,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,E,warnings_delivered,Warnings delivered,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,E,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9973,0.0134,5.0000,5.0000,5.0000,4.9417,5.0042,4.9906,5.0013
+recorded,E,rtf,Real-time factor,,20,0.8666,0.0184,0.8740,0.8575,0.8775,0.8170,0.8840,0.8580,0.8736
+recorded,F-pen,confirmation_latency,Confirmation latency,s,0,,,,,,,,,
+recorded,F-pen,detection_to_intervention,Detection to intervention,s,0,,,,,,,,,
+recorded,F-pen,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,F-pen,path_length,Path length (S2),m,0,,,,,,,,,
+recorded,F-pen,plan_updates,Plan updates (S2),,0,,,,,,,,,
+recorded,F-pen,nav_recoveries,Nav2 recoveries (S2),,0,,,,,,,,,
+recorded,F-pen,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,F-pen,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,F-pen,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,F-pen,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,F-pen,min_distance,Min robot-violator distance,m,0,,,,,,,,,
+recorded,F-pen,min_distance_any_person,Min robot-person distance,m,0,,,,,,,,,
+recorded,F-pen,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,F-pen,min_scan_range,Min lidar range (S2-S3),m,0,,,,,,,,,
+recorded,F-pen,escalation_depth,Escalation depth,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,F-pen,warnings_delivered,Warnings delivered,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,F-pen,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,5.0002,0.0037,5.0000,5.0000,5.0000,4.9916,5.0084,4.9985,5.0017
+recorded,F-pen,rtf,Real-time factor,,20,0.8763,0.0122,0.8755,0.8725,0.8790,0.8520,0.9090,0.8713,0.8817
+recorded,F-straw,confirmation_latency,Confirmation latency,s,0,,,,,,,,,
+recorded,F-straw,detection_to_intervention,Detection to intervention,s,0,,,,,,,,,
+recorded,F-straw,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,F-straw,path_length,Path length (S2),m,0,,,,,,,,,
+recorded,F-straw,plan_updates,Plan updates (S2),,0,,,,,,,,,
+recorded,F-straw,nav_recoveries,Nav2 recoveries (S2),,0,,,,,,,,,
+recorded,F-straw,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,F-straw,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,F-straw,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,F-straw,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,F-straw,min_distance,Min robot-violator distance,m,0,,,,,,,,,
+recorded,F-straw,min_distance_any_person,Min robot-person distance,m,0,,,,,,,,,
+recorded,F-straw,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,F-straw,min_scan_range,Min lidar range (S2-S3),m,0,,,,,,,,,
+recorded,F-straw,escalation_depth,Escalation depth,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,F-straw,warnings_delivered,Warnings delivered,,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,F-straw,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9967,0.0156,5.0000,5.0000,5.0000,4.9331,5.0083,4.9889,5.0015
+recorded,F-straw,rtf,Real-time factor,,20,0.8765,0.0108,0.8775,0.8725,0.8795,0.8560,0.9050,0.8719,0.8812
+recorded,G,confirmation_latency,Confirmation latency,s,20,0.9200,0.1399,0.9000,0.9000,0.9000,0.7000,1.3000,0.8650,0.9851
+recorded,G,detection_to_intervention,Detection to intervention,s,20,5.0150,0.0366,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0300
+recorded,G,navigation_time,Navigation time,s,20,23.4841,0.0882,23.4936,23.4158,23.5197,23.2972,23.6279,23.4470,23.5218
+recorded,G,path_length,Path length (S2),m,20,5.8462,0.0169,5.8446,5.8361,5.8558,5.8102,5.8747,5.8389,5.8533
+recorded,G,plan_updates,Plan updates (S2),,20,25.0000,0.0000,25.0000,25.0000,25.0000,25.0000,25.0000,25.0000,25.0000
+recorded,G,nav_recoveries,Nav2 recoveries (S2),,20,0.0500,0.2236,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.1500
+recorded,G,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,G,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,G,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,G,stop_back_distance,Stop-back distance,m,20,2.0155,0.3651,2.1844,1.7189,2.2736,1.4085,2.4729,1.8561,2.1699
+recorded,G,min_distance,Min robot-violator distance,m,20,2.0090,0.3650,2.1734,1.7125,2.2685,1.3921,2.4697,1.8458,2.1655
+recorded,G,min_distance_any_person,Min robot-person distance,m,20,2.0090,0.3650,2.1734,1.7125,2.2685,1.3921,2.4697,1.8526,2.1649
+recorded,G,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,G,min_scan_range,Min lidar range (S2-S3),m,20,0.6363,0.0172,0.6398,0.6326,0.6413,0.6027,0.6742,0.6290,0.6436
+recorded,G,escalation_depth,Escalation depth,,20,4.0000,0.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000
+recorded,G,warnings_delivered,Warnings delivered,,20,4.0000,0.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000
+recorded,G,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,5.0008,0.0030,5.0000,5.0000,5.0013,4.9949,5.0051,4.9995,5.0020
+recorded,G,rtf,Real-time factor,,20,0.8669,0.0160,0.8635,0.8605,0.8702,0.8340,0.9000,0.8603,0.8739
+recorded,H,confirmation_latency,Confirmation latency,s,20,0.9300,0.1302,0.9000,0.9000,0.9000,0.8000,1.3000,0.8800,0.9950
+recorded,H,detection_to_intervention,Detection to intervention,s,20,5.0200,0.0410,5.0000,5.0000,5.0000,5.0000,5.1000,5.0050,5.0400
+recorded,H,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,H,path_length,Path length (S2),m,20,1.3596,0.0121,1.3561,1.3522,1.3596,1.3460,1.3875,1.3549,1.3651
+recorded,H,plan_updates,Plan updates (S2),,20,6.0000,0.0000,6.0000,6.0000,6.0000,6.0000,6.0000,6.0000,6.0000
+recorded,H,nav_recoveries,Nav2 recoveries (S2),,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,H,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,H,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,H,termination_latency,Termination latency,s,20,7.9000,0.0000,7.9000,7.9000,7.9000,7.9000,7.9000,7.9000,7.9000
+recorded,H,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,H,min_distance,Min robot-violator distance,m,20,6.1470,0.5333,6.5237,5.6573,6.5720,5.3563,6.8047,5.9190,6.3730
+recorded,H,min_distance_any_person,Min robot-person distance,m,20,6.1470,0.5333,6.5237,5.6573,6.5720,5.3563,6.8047,5.9167,6.3699
+recorded,H,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,H,min_scan_range,Min lidar range (S2-S3),m,20,1.7975,0.0001,1.7975,1.7975,1.7975,1.7972,1.7975,1.7974,1.7975
+recorded,H,escalation_depth,Escalation depth,,20,2.0000,0.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000
+recorded,H,warnings_delivered,Warnings delivered,,20,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+recorded,H,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9887,0.0458,5.0000,5.0000,5.0023,4.8352,5.0478,4.9664,5.0051
+recorded,H,rtf,Real-time factor,,20,0.8107,0.0217,0.8115,0.8080,0.8200,0.7380,0.8590,0.8006,0.8193
+recorded,I,confirmation_latency,Confirmation latency,s,20,0.9400,0.1231,0.9000,0.9000,0.9000,0.9000,1.3000,0.9000,1.0000
+recorded,I,detection_to_intervention,Detection to intervention,s,20,5.0100,0.0308,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0250
+recorded,I,navigation_time,Navigation time,s,20,23.6357,0.4275,23.5185,23.4873,23.5649,23.2904,25.2987,23.4970,23.8442
+recorded,I,path_length,Path length (S2),m,20,5.8542,0.0132,5.8553,5.8507,5.8617,5.8203,5.8818,5.8485,5.8597
+recorded,I,plan_updates,Plan updates (S2),,20,25.2500,0.5501,25.0000,25.0000,25.0000,25.0000,27.0000,25.0500,25.5000
+recorded,I,nav_recoveries,Nav2 recoveries (S2),,20,0.0500,0.2236,0.0000,0.0000,0.0000,0.0000,1.0000,0.0000,0.1500
+recorded,I,compliance_latency,Compliance latency,s,20,29.1600,0.4500,29.0000,29.0000,29.1000,28.8000,30.9000,29.0100,29.3800
+recorded,I,violation_duration,Violation duration,s,20,34.1700,0.4566,34.0000,34.0000,34.1250,33.8000,35.9000,34.0150,34.4000
+recorded,I,termination_latency,Termination latency,s,20,9.8050,0.0394,9.8000,9.8000,9.8000,9.7000,9.9000,9.7900,9.8200
+recorded,I,stop_back_distance,Stop-back distance,m,20,2.0088,0.3619,2.2024,1.7083,2.2571,1.4089,2.4574,1.8529,2.1616
+recorded,I,min_distance,Min robot-violator distance,m,20,2.0030,0.3636,2.1982,1.7035,2.2538,1.3780,2.4509,1.8435,2.1582
+recorded,I,min_distance_any_person,Min robot-person distance,m,20,2.0030,0.3636,2.1982,1.7035,2.2538,1.3780,2.4509,1.8445,2.1574
+recorded,I,step_back_distance,Step-back distance,m,20,0.9804,0.0000,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804
+recorded,I,min_scan_range,Min lidar range (S2-S3),m,20,0.6376,0.0170,0.6417,0.6298,0.6464,0.5972,0.6724,0.6301,0.6447
+recorded,I,escalation_depth,Escalation depth,,20,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000
+recorded,I,warnings_delivered,Warnings delivered,,20,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000
+recorded,I,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9415,0.0969,4.9855,4.9425,5.0000,4.7052,5.0000,4.8972,4.9788
+recorded,I,rtf,Real-time factor,,20,0.8552,0.0172,0.8550,0.8500,0.8575,0.8170,0.8880,0.8477,0.8625
+recorded,J,confirmation_latency,Confirmation latency,s,17,0.9059,0.1144,0.9000,0.9000,0.9000,0.7000,1.3000,0.8588,0.9647
+recorded,J,detection_to_intervention,Detection to intervention,s,17,5.0118,0.0332,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0294
+recorded,J,navigation_time,Navigation time,s,17,23.4401,0.1017,23.4040,23.3875,23.5161,23.2643,23.6312,23.3936,23.4880
+recorded,J,path_length,Path length (S2),m,17,5.8430,0.0210,5.8357,5.8303,5.8580,5.8072,5.8842,5.8335,5.8532
+recorded,J,plan_updates,Plan updates (S2),,17,25.0000,0.3536,25.0000,25.0000,25.0000,24.0000,26.0000,24.8235,25.1765
+recorded,J,nav_recoveries,Nav2 recoveries (S2),,17,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,J,compliance_latency,Compliance latency,s,17,28.9235,0.1393,29.0000,28.8000,29.0000,28.6000,29.2000,28.8588,28.9882
+recorded,J,violation_duration,Violation duration,s,17,33.9353,0.1367,34.0000,33.8000,34.0000,33.6000,34.2000,33.8706,33.9941
+recorded,J,termination_latency,Termination latency,s,17,9.8000,0.0000,9.8000,9.8000,9.8000,9.8000,9.8000,9.8000,9.8000
+recorded,J,stop_back_distance,Stop-back distance,m,17,2.0283,0.4210,2.2091,1.7008,2.3716,1.4388,2.4896,1.8322,2.2200
+recorded,J,min_distance,Min robot-violator distance,m,17,2.0206,0.4191,2.1891,1.6951,2.3641,1.4340,2.4825,1.8210,2.2089
+recorded,J,min_distance_any_person,Min robot-person distance,m,17,1.5626,0.1290,1.6262,1.4382,1.6898,1.3973,1.7027,1.5030,1.6220
+recorded,J,step_back_distance,Step-back distance,m,17,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,J,min_scan_range,Min lidar range (S2-S3),m,17,0.6319,0.0218,0.6228,0.6163,0.6458,0.6009,0.6803,0.6223,0.6424
+recorded,J,escalation_depth,Escalation depth,,20,2.5500,1.0990,3.0000,3.0000,3.0000,0.0000,3.0000,2.1000,3.0000
+recorded,J,warnings_delivered,Warnings delivered,,20,2.5500,1.0990,3.0000,3.0000,3.0000,0.0000,3.0000,1.9500,3.0000
+recorded,J,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9902,0.0271,5.0000,4.9951,5.0000,4.9078,5.0059,4.9771,4.9999
+recorded,J,rtf,Real-time factor,,20,0.8590,0.0185,0.8540,0.8460,0.8598,0.8380,0.9000,0.8515,0.8675
+recorded,K,confirmation_latency,Confirmation latency,s,20,0.9400,0.1231,0.9000,0.9000,0.9000,0.9000,1.3000,0.9000,1.0000
+recorded,K,detection_to_intervention,Detection to intervention,s,20,5.0100,0.0308,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0250
+recorded,K,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,K,path_length,Path length (S2),m,20,5.1666,0.0186,5.1687,5.1602,5.1750,5.1253,5.2203,5.1588,5.1748
+recorded,K,plan_updates,Plan updates (S2),,20,22.4500,0.5104,22.0000,22.0000,23.0000,22.0000,23.0000,22.2500,22.6500
+recorded,K,nav_recoveries,Nav2 recoveries (S2),,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,K,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,K,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,K,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,K,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,K,min_distance,Min robot-violator distance,m,20,2.5723,0.4259,2.8049,2.1354,2.8733,2.0832,3.1164,2.3957,2.7559
+recorded,K,min_distance_any_person,Min robot-person distance,m,20,0.4137,0.0219,0.4152,0.4061,0.4267,0.3442,0.4444,0.4033,0.4222
+recorded,K,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,K,min_scan_range,Min lidar range (S2-S3),m,20,0.3186,0.0147,0.3163,0.3067,0.3282,0.3001,0.3440,0.3124,0.3250
+recorded,K,escalation_depth,Escalation depth,,20,2.0000,0.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000
+recorded,K,warnings_delivered,Warnings delivered,,20,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+recorded,K,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9997,0.0072,5.0000,5.0000,5.0000,4.9727,5.0137,4.9962,5.0024
+recorded,K,rtf,Real-time factor,,20,0.8370,0.0068,0.8385,0.8337,0.8412,0.8170,0.8450,0.8339,0.8397
+recorded,L,confirmation_latency,Confirmation latency,s,20,0.9400,0.1231,0.9000,0.9000,0.9000,0.9000,1.3000,0.9000,1.0000
+recorded,L,detection_to_intervention,Detection to intervention,s,20,5.0100,0.0308,5.0000,5.0000,5.0000,5.0000,5.1000,5.0000,5.0250
+recorded,L,navigation_time,Navigation time,s,0,,,,,,,,,
+recorded,L,path_length,Path length (S2),m,20,1.1507,0.0096,1.1535,1.1505,1.1565,1.1233,1.1598,1.1461,1.1543
+recorded,L,plan_updates,Plan updates (S2),,20,5.0000,0.0000,5.0000,5.0000,5.0000,5.0000,5.0000,5.0000,5.0000
+recorded,L,nav_recoveries,Nav2 recoveries (S2),,20,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+recorded,L,compliance_latency,Compliance latency,s,0,,,,,,,,,
+recorded,L,violation_duration,Violation duration,s,0,,,,,,,,,
+recorded,L,termination_latency,Termination latency,s,0,,,,,,,,,
+recorded,L,stop_back_distance,Stop-back distance,m,0,,,,,,,,,
+recorded,L,min_distance,Min robot-violator distance,m,20,6.3507,0.5377,6.7486,5.8596,6.7761,5.5439,7.0031,6.1205,6.5708
+recorded,L,min_distance_any_person,Min robot-person distance,m,20,6.3507,0.5377,6.7486,5.8596,6.7761,5.5439,7.0031,6.1141,6.5757
+recorded,L,step_back_distance,Step-back distance,m,0,,,,,,,,,
+recorded,L,min_scan_range,Min lidar range (S2-S3),m,20,1.7975,0.0001,1.7975,1.7975,1.7975,1.7972,1.7975,1.7974,1.7975
+recorded,L,escalation_depth,Escalation depth,,20,2.0000,0.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000,2.0000
+recorded,L,warnings_delivered,Warnings delivered,,20,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+recorded,L,cctv1_frame_hz,cctv1 frame rate (sim),Hz,20,4.9991,0.0079,5.0000,5.0000,5.0000,4.9815,5.0187,4.9958,5.0023
+recorded,L,rtf,Real-time factor,,20,0.8153,0.0173,0.8140,0.8110,0.8170,0.7640,0.8520,0.8076,0.8226

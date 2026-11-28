@@ -148,7 +148,7 @@ python3 -m pytest evaluation/tests -q                                           
 |---|---|
 | `run_batch.py` | batch runner (Phase 4); FSM-variant options (Phase C) |
 | `gentle_batch.py` | laptop-safe sessions of `run_batch.py` runs (time budget, cool-downs, throttling stop, resume) |
-| `phase_c_summary.py` | Phase C statistics (paired exact tests, Wilson CIs), Markdown/LaTeX tables and the two Phase C paper figures, from the committed metrics |
+| `phase_c_summary.py` | Phase C statistics (paired exact tests, Wilson CIs), Markdown/LaTeX tables and the two Phase C paper figures, from the committed metrics; `--baseline` pairs the variants with another baseline run set and `--outdir` writes elsewhere (added 2026-11-28 for the recorded baseline) |
 | `compare_repro.py` | run-by-run comparison of a run set with the baseline (same scenario and seed) → `runs.csv`, `summary.md`; used for the reproduction and the Phase C variant sets |
 | `replay_fsm.py` | drives the real FSM node over recorded inputs of baseline bags (Extension A validation); `--tag` takes a comma-separated list of run sets (e.g. `repro_wsl,baseline_wsl`) |
 | `compare_analyses.py` | pairs the bag-based analyses of a new run set (sensitivity, offline extensions, FSM replay) with the published ones, same scenario and seed (and camera) → `comparison.md`, `comparison_differences.csv` |
