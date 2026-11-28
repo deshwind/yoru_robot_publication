@@ -25,7 +25,7 @@ the files listed. Where something has **not** been measured, it says so.
 | Same laptop, new OS (after the SSD slot failure) | set up; 2 set-up problems fixed (clock steps, CPU threads); **reproduction: 45 / 45 outcomes match the baseline** (3 seeds × 15 scenarios); speed depends on background load; baseline bags **permanently lost**, post-failure recordings archived in the repo | [section](#same-laptop-new-operating-system-2026-11-19-set-up-incidents-and-open-uncertainties), [`machine_change/`](machine_change/), [`evaluation/results/repro_wsl/`](../evaluation/results/repro_wsl/) |
 | Phase B: human model under `skip_pa_warning` | **done** (2026-11-19): `comply_s1_fallback` (default off), 14 tests, one Gazebo check run as intended | [section](#phase-b-human-model-under-skip_pa_warning-2026-11-19), [`phase_b/`](phase_b/) |
 | Phase C: FSM design variants in Gazebo | **complete** (2026-11-25): `hold_s1`, `reset_first` and `both` 30/30 each. H fixed by every mode (p = 0.002), C and A unchanged (p = 1); only `hold_s1` and `both` also avoid the approach (0.00 m vs 1.38 m). Recommendation: `hold_s1` | [section](#phase-c-fsm-design-variants-in-gazebo-2026-11-19-to-2026-11-25), [`evaluation/results/phase_c/`](../evaluation/results/phase_c/), [`phase_c/`](phase_c/) |
-| Baseline re-run (to replace the lost recordings) | **complete on 2026-11-28** (decided 2026-11-24; run on three nights from 2026-11-25): 255 runs (seeds 3–19), which together with the 45 reproduction runs give a recorded 300-run baseline. **255 of 255 valid; all 255 match the original baseline** (outcome and escalation depth; Wilson 95 % CI 98.5–100 %). **The bag-based analyses, re-run on the recorded 300 runs (28 Nov), match the published ones** (the baseline decision of all 600 events, every escalation decision); one validation explanation was corrected | [section](#baseline-re-run-on-the-wsl2-set-up-from-2026-11-25), [analyses](#bag-based-analyses-on-the-recorded-300-run-baseline-2026-11-28), [why](#what-may-have-been-lost-with-the-failed-drive) |
+| Baseline re-run (to replace the lost recordings) | **complete on 2026-11-28** (decided 2026-11-24; run on three nights from 2026-11-25): 255 runs (seeds 3–19), which together with the 45 reproduction runs give a recorded 300-run baseline. **255 of 255 valid; all 255 match the original baseline** (outcome and escalation depth; Wilson 95 % CI 98.5–100 %). **The bag-based analyses, re-run on the recorded 300 runs (28 Nov), match the published ones** (the baseline decision of all 600 events, every escalation decision); one validation explanation was corrected and the check fixed (duplicate camera stamps) | [section](#baseline-re-run-on-the-wsl2-set-up-from-2026-11-25), [analyses](#bag-based-analyses-on-the-recorded-300-run-baseline-2026-11-28), [why](#what-may-have-been-lost-with-the-failed-drive) |
 
 **Final numbers, in one place:** [E5.3](#e53-final-results-300-valid-runs) (outcomes, timing, proximity),
 [E6.3](#e63-final-results-300-runs-600-events) (sensitivity and ablation), the
@@ -816,6 +816,12 @@ Source: [`offline_extensions/report.md`](../evaluation/results/offline_extension
 | Seeded noise replay: dropout counts at every 1 Hz heartbeat | **300 / 300** runs |
 | Replayed scores > 0.6 vs logged D (36,960 values) | bit-exact and in order in 295 / 300 runs; an exact ordered subsequence in **300 / 300** (7 replayed values without a logged counterpart, in 5 runs) |
 | Baseline FSM replay (S1 = first confirmed frame + 5 s) vs the real FSM | **300 / 300** runs |
+
+**Correction (2026-11-28).** On the recorded 300-run baseline that replaces the lost bags, the replayed
+values "without a logged counterpart" turned out to be logged after all: two YOLO frames had the same
+header stamp, and the validation kept one record per stamp. It was fixed, and the validation is now exact
+in 300 / 300 of those runs. The 7 values above cannot be re-checked.
+[Details](#bag-based-analyses-on-the-recorded-300-run-baseline-2026-11-28).
 
 **1. Deployment thresholds (0.3 / 0.3): no event decision changes in any scenario, and C7 is inert.**
 32,385 frames had a confounder at the mouth. 5,460 of them had C2 and were blocked by C7 at the baseline
@@ -2214,10 +2220,13 @@ paired with the published one.
   attempt of each run).
 
 **How it was run (28 Nov, 21:10–21:19, 531 s).**
-- The published scripts, unchanged: [`sensitivity_offline.py`](../evaluation/scripts/sensitivity_offline.py)
+- The published scripts: [`sensitivity_offline.py`](../evaluation/scripts/sensitivity_offline.py)
   and [`offline_extensions.py`](../evaluation/scripts/offline_extensions.py) side by side, then
-  [`replay_fsm.py`](../evaluation/scripts/replay_fsm.py). The only change: `replay_fsm.py --tag` now takes a
-  comma-separated list of run sets.
+  [`replay_fsm.py`](../evaluation/scripts/replay_fsm.py). The first run (21:10) used them unchanged, except
+  that `replay_fsm.py --tag` now takes a comma-separated list of run sets.
+- **Re-run at 21:41** for `offline_extensions.py` and `replay_fsm.py`, after the duplicate-stamp fix
+  described [below](#fix-camera-frames-that-share-a-header-stamp-2026-11-28). The results in this section
+  are from the re-run. `sensitivity_offline.py` is not affected and was not re-run.
 - Then [`compare_analyses.py`](../evaluation/scripts/compare_analyses.py) (new, 3 tests). It pairs every
   event or run with the published one of the same scenario and seed (and camera), and lists every
   differing value.
@@ -2228,18 +2237,18 @@ paired with the published one.
   recorded messages to the node's callbacks in the recorder's order on a simulated clock, with no wall-clock
   waits.
 
-**Results against the published analyses.** 285 values differ in total (listed in
+**Results against the published analyses.** 284 values differ in total (listed in
 [`comparison_differences.csv`](../evaluation/results/baseline_wsl/analyses/comparison_differences.csv)).
-All of them come from frame-level differences between the new runs and the original runs, or are the
-noise-replay gaps explained below. **No conclusion changes.**
+All of them come from frame-level differences between the new runs and the original runs. **No conclusion
+changes.**
 
 | Analysis | Compared | Same as published | What differs |
 |---|---|---|---|
 | Validation: decision rule recomputed offline vs the node's logged values | 503,826 frames (published: 490,231) | 0 mismatches in C, C7 risk and decision (published: 0) | – |
 | Sensitivity: event decisions | 600 events × 31 configurations | **18,599 / 18,600** cells; baseline configuration **600 / 600** | one cell: J/14 under the offline C4 ablation (confirmed → uncertain); J/14 had no intervention in either run |
 | Deployment thresholds (0.3) | 600 events | confirmed (baseline / deployment) and "could confirm": **600 / 600** | injected devices scoring 0.3–0.6: 599 / 600 (repro B-C7/2: 7 → 4; depends on the number of camera frames) |
-| Sustained rule (≥ 60 % of frames) | 600 events | escalates (baseline / sustained) **600 / 600**; extra delay of the sustained rule identical in every pair (largest difference 0.00 s) | share of confirmed frames in the first window in 47 events (e.g. 23/25 → 24/25); S1 times median +0.1 s, one pair ≥ 1 s (A/8, −1.3 s, as in the summary comparison) |
-| Seeded noise replay | 300 runs | dropout counts **300 / 300**; logged values an ordered subsequence of the replay **300 / 300** | exact in order 278 / 300 (published 295 / 300): see below. Matched-frame counts 93 / 300 (they follow each run's frame count) |
+| Sustained rule (≥ 60 % of frames) | 600 events | escalates (baseline / sustained) **600 / 600**; extra delay of the sustained rule identical in every pair (largest difference 0.00 s) | share of confirmed frames in the first window in 46 events (e.g. 23/25 → 24/25); S1 times median +0.1 s, one pair ≥ 1 s (A/8, −1.3 s, as in the summary comparison) |
+| Seeded noise replay | 300 runs | dropout counts **300 / 300**; logged values an ordered subsequence of the replay **300 / 300** | exact in order **300 / 300** after the fix (278 / 300 before it; published 295 / 300): see below. Matched-frame counts 93 / 300 (they follow each run's frame count) |
 | Baseline FSM rule vs the real FSM | 300 runs | **300 / 300** (published 300 / 300) | – |
 | FSM replay, default parameters reproduce the logged FSM | 300 runs | **298 / 300** (published 299 / 300) | repro B-C7/1 and B-C7/11: see below |
 | FSM replay, the four variants | 300 runs × 4 | outcome, stage, approach, deferred target loss: **300 / 300** each | S1 holds in 2 runs (B-C7/0: 1 → 0, B-C7/17: 0 → 1; B-C7 still 11 runs with a hold); outcome times in 6 runs by 1.0–2.1 s: A/8, A/10, A-V/5, I/3, C/19 (as in the summary comparison) and repro I/1 (+2.1 s) |
@@ -2273,12 +2282,49 @@ the same reasons and the same outcome (`logged_no_compliance`, S4) as the log; o
 - **For the published 7 values:** they cannot be checked, since those bags are lost. The same mechanism is
   likely, but that is not verified; the published explanation should be read as a hypothesis that these
   recordings do not support.
-- **Where else this matters.** `offline_extensions.frame_table` also groups records by stamp, so at a
-  duplicated stamp the sustained rule counts two frames as one confirmed frame (the frame total comes from
-  the heartbeat, which counts both). That makes the rule very slightly stricter at those frames.
-  Duplicated stamps are rare: 57 of 37,287 confirmed-device stamps (59 extra frames, all in the same 22
-  runs). Every escalation decision is the same as published.
+- **Where else this matters.** Two more places took (camera, stamp) as one frame:
+  - `offline_extensions.frame_table`, used by the sustained rule. At a shared stamp it counted two frames
+    as one confirmed frame, while the frame total (from the heartbeat) counts both, so the rule was very
+    slightly stricter there.
+  - `replay_fsm.read_stream`, which rebuilds the camera frames for the FSM variants. It merged the second
+    frame into the first.
+- **How common.** 886 of 278,524 camera frames (0.32 %) share their header stamp with an earlier frame:
+  - both cameras (cctv1 467, cctv2 419), in 239 of the 300 runs;
+  - about 6.5 per run in the reproduction runs (`repro_wsl`, one continuous batch without cool-downs) and
+    2.3 per run in the new runs (`baseline_wsl`, gentle sessions);
+  - 57 of them carry a confirmed device (cctv1, C2 true).
 - **Open (not investigated):** why two frames carry the same header stamp (two images published at the same
-  sim time, or one image processed twice), and why it is more frequent in these runs (B-C7 most of all).
-- **Not changed:** `offline_extensions.py`. Counting duplicate stamps correctly in the validation (and in
-  `frame_table`) would change a published script, so it is left for the user to decide.
+  sim time, or one image processed twice). The higher rate in the continuous batch suggests it is more
+  frequent under load.
+
+### Fix: camera frames that share a header stamp (2026-11-28)
+
+Requested by the user on 28 Nov ("Fix the check").
+- **The rule.** The node publishes a frame's records one after the other. So in the recorder's order, per
+  run and camera, a new frame starts when the stamp changes or when a tracked person appears again at the
+  same stamp. Two frames at one stamp with no person in common would stay merged; this was not seen in the
+  data.
+- **Where:**
+  - [`offline_extensions.py`](../evaluation/scripts/offline_extensions.py): `frame_index()` (new), used
+    by `frame_table()` and by `logged_device_scores()` (new; the noise-replay validation).
+  - [`replay_fsm.py`](../evaluation/scripts/replay_fsm.py) `read_stream`: the same rule when it rebuilds
+    frames.
+- **Tests:** 4 new in [`test_offline_extensions.py`](../evaluation/tests/test_offline_extensions.py):
+  two frames at one stamp, a new person joining the second frame (where counting each person's records
+  would be wrong), the device scores, and the frame table. The evaluation suite now has 108 tests, all
+  passing.
+- **Effect on the 300 recorded runs** (re-run against the pre-fix output of the same runs):
+  - Noise replay: exact in order in **300 / 300** runs (was 278 / 300). Every replayed value now has its
+    logged counterpart; 37,118 values compared (was 37,075).
+  - Sustained rule: the share of confirmed frames in the first window changed in 2 of 600 events (L/8
+    23/25 → 24/25, repro C/1 19/22 → 20/22). No escalation decision and no time changed.
+  - FSM replay: identical in every column, for every variant.
+  - Deployment thresholds: identical. Sensitivity: not affected (event level; no grouping by stamp).
+- **The published results** in `evaluation/results/offline_extensions/` and `evaluation/results/fsm_replay/`
+  were made with the old rule from the original bags, which are lost, so they cannot be regenerated.
+  - Their noise-replay note ("7 values … consistent with injected devices the node did not associate …")
+    should be read with the correction above.
+  - Any effect of the fix on their sustained-rule and FSM-variant results would be of the size seen here:
+    at most a frame in a few first windows, with no decision changed. This is not verifiable.
+- [`check_noise_replay_gaps.py`](../evaluation/scripts/check_noise_replay_gaps.py) keeps the old
+  one-record-per-stamp alignment on purpose, to reproduce and document the 58 values.

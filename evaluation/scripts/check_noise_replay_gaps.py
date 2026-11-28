@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Frame-by-frame check of the replayed device scores that the noise-replay
-validation of offline_extensions.py reports as "missing from the logs".
+validation of offline_extensions.py, up to 2026-11-28, reported as "missing from
+the logs".
 
-offline_extensions.py compares the logged device scores D (confirm_cctv1, C2
-true) with the seeded replay of the injected scores. It keeps one logged record
-per camera header stamp (drop_duplicates('stamp')), assuming the stamp is unique
-per YOLO frame. Replayed values without a logged counterpart were explained as
-injected devices the node did not associate with a person (C2 false), "not
-verified frame by frame". This script does that check: for every such value it
-searches all logged confirm_cctv1 records of the run and reports whether the
-value was logged, with which C2, and whether its stamp is shared with another
-record of the same track (a second YOLO frame carrying the same header stamp).
+The validation compares the logged device scores D (confirm_cctv1, C2 true) with
+the seeded replay of the injected scores. Until 2026-11-28 it kept one logged
+record per camera header stamp (drop_duplicates('stamp')), assuming the stamp is
+unique per YOLO frame. Replayed values without a logged counterpart were
+explained as injected devices the node did not associate with a person (C2
+false), "not verified frame by frame". This script reproduces that alignment on
+every run and checks each such value: it searches all logged confirm_cctv1
+records of the run and reports whether the value was logged, with which C2, and
+whether its stamp is shared with another record of the same track (a second YOLO
+frame carrying the same header stamp). offline_extensions.py now tells such
+frames apart (frame_index), so its validation no longer has these gaps.
 
-  python3 evaluation/scripts/check_noise_replay_gaps.py --manifest M --cache C \\
-      --noise-replay <offline_extensions outdir>/noise_replay.csv --out CSV
+  python3 evaluation/scripts/check_noise_replay_gaps.py --manifest M --cache C --out CSV
 
 Uses the frame cache written by offline_extensions.py (--cache, same value).
 """
@@ -47,19 +49,17 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--manifest', action='append', required=True)
     ap.add_argument('--cache', required=True)
-    ap.add_argument('--noise-replay', required=True)
     ap.add_argument('--out', required=True)
     cli = ap.parse_args(argv)
     frames, runs = ox.load(cli.manifest, cli.cache)
     runs = runs.set_index('run_id', drop=False)
-    replay = pd.read_csv(cli.noise_replay)
     rows = []
-    for rid in replay.loc[replay.D_sequence_exact != True, 'run_id']:  # noqa: E712
+    for rid in runs.run_id:
         seq, _ = ox.replay_scores(runs.loc[rid])
         rep = [s[1] for s in seq if s and s[0] == 'device' and s[1] > ox.BASELINE_DEVICE]
         f1 = frames[(frames.run_id == rid) & (frames.node == 'confirm_cctv1')]
         c2 = f1[f1.C2.astype(bool)]
-        logged = c2.drop_duplicates('stamp').sort_values('stamp')['D'].tolist()
+        logged = c2.drop_duplicates('stamp').sort_values('stamp')['D'].tolist()   # the old rule
         for v in gaps(rep, logged):
             hit = f1[f1.D == v]
             row = {'run_id': rid, 'scenario': runs.loc[rid, 'scenario'], 'replayed_D': v,

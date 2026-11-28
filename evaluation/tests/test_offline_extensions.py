@@ -94,6 +94,54 @@ def test_sustained_rule_never_judges_a_window_past_the_end_of_the_data():
     assert np.isnan(ox.escalation_times(conf, counter, -math.inf, math.inf, True, data_end=20.0))
 
 
+# ------------------------------- camera frames that share a header stamp
+
+def records(rows):
+    """Debug records in the recorder's order: (node, track, stamp, t, D, C2)."""
+    return pd.DataFrame(rows, columns=['node', 'track_id', 'stamp', 't', 'D', 'C2']).assign(
+        run_id='r')
+
+
+# 2026-11-28 (recorded 300-run baseline): two YOLO frames can carry the same header stamp,
+# each with its own injected device score. Two persons in one frame share the frame's device.
+SHARED = records([
+    ('confirm_cctv1', 'c1_1', 39.5, 40.0, 0.71, True),
+    ('confirm_cctv1', 'c1_2', 39.5, 40.0, 0.71, True),    # second person, same frame
+    ('confirm_cctv1', 'c1_1', 39.6, 40.1, 0.72, True),
+    ('confirm_cctv1', 'c1_1', 39.6, 40.2, 0.80, True),    # second frame at stamp 39.6
+    ('confirm_cctv2', 'c2_1', 39.6, 40.1, 0.00, False),   # other camera: its own frame
+    ('confirm_cctv1', 'c1_1', 39.8, 40.3, 0.65, False),   # device not at the mouth
+])
+
+
+def test_frame_index_tells_apart_frames_that_share_a_stamp():
+    assert ox.frame_index(SHARED).tolist() == [0, 0, 0, 1, 0, 0]
+
+
+def test_frame_index_puts_a_new_person_into_the_frame_being_read():
+    # frame 1: A; frame 2 (same stamp): A, B. Counting each track's records would put B
+    # into frame 1; in the recorder's order B follows the second A, so it is in frame 2.
+    f = records([('confirm_cctv1', 'A', 5.0, 5.0, 0.7, True),
+                 ('confirm_cctv1', 'A', 5.0, 5.1, 0.8, True),
+                 ('confirm_cctv1', 'B', 5.0, 5.1, 0.8, True),
+                 ('confirm_cctv1', 'A', 5.2, 5.2, 0.9, True)])
+    assert ox.frame_index(f).tolist() == [0, 1, 1, 0]
+
+
+def test_logged_device_scores_keep_a_second_frame_at_a_shared_stamp():
+    # one value per frame, in camera order; the old drop_duplicates('stamp') lost 0.80
+    assert ox.logged_device_scores(SHARED) == [0.71, 0.72, 0.80]
+
+
+def test_frame_table_counts_a_second_frame_at_a_shared_stamp():
+    conf = SHARED.D.to_numpy() > 0.75                     # only the second frame at 39.6
+    ft = ox.frame_table(SHARED, conf)
+    cctv1 = ft[ft.node == 'confirm_cctv1']
+    assert len(cctv1) == 4                                # 39.5, 39.6 (×2), 39.8
+    assert cctv1.confirmed.tolist() == [False, False, True, False]
+    assert cctv1.t.tolist() == [40.0, 40.1, 40.2, 40.3]
+
+
 # ------------------------------------------- seeded noise replay vs node
 
 def test_noise_replay_matches_the_real_scenario_publisher():

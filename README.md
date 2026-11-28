@@ -46,7 +46,8 @@ The baseline bags were lost with the failed drive (confirmed unrecoverable on 20
   six runs differ by 1.0–1.5 s). With the 45 reproduction runs (seeds 0–2) this gives a recorded 300-run
   baseline. **The bag-based analyses (sensitivity, offline extensions, FSM replay), re-run on it on 28 Nov,
   match the published ones**: the baseline decision of all 600 events, and every escalation and FSM-variant
-  outcome. One published validation note was corrected (duplicate camera stamps). Details:
+  outcome. One published validation note was corrected and the check fixed (two camera frames can share
+  a timestamp). Details:
   [baseline re-run](evidence/README.md#baseline-re-run-on-the-wsl2-set-up-from-2026-11-25),
   [analyses](evidence/README.md#bag-based-analyses-on-the-recorded-300-run-baseline-2026-11-28).
 

@@ -214,13 +214,50 @@ def replay_scores(run):
 
 # ------------------------------------------------------- sustained rule
 
+def frame_index(frames):
+    """Which camera frame at its header stamp each record belongs to (0, 1, ...).
+
+    A frame has one record per tracked person, so the camera header stamp
+    alone identifies a frame only if no two YOLO frames share it. They can
+    (2026-11-28: 57 of 37,287 confirmed-device stamps in the recorded 300-run
+    baseline, always a second record of the same track with a different
+    device score). The node publishes a frame's records one after the other, so
+    in the recorder's order (per run and node) a new frame starts when the stamp
+    changes or when a track appears again at the same stamp. Two frames at one
+    stamp with no track in common stay merged (not seen in the data)."""
+    out = np.zeros(len(frames), dtype=int)
+    stamps, tracks = frames['stamp'].to_numpy(), frames['track_id'].to_numpy()
+    for idx in frames.groupby(['run_id', 'node'], sort=False).indices.values():
+        last, seen, count = object(), set(), {}
+        for i in idx:                       # positions in row (= recorder) order
+            s, track = stamps[i], tracks[i]
+            if s != last or track in seen:  # a new frame
+                n = count.get(s, 0)
+                count[s], last, seen = n + 1, s, set()
+            out[i] = n
+            seen.add(track)
+    return pd.Series(out, index=frames.index)
+
+
 def frame_table(frames, node_conf):
     """One row per (run, node, camera frame): time and whether any person in
-    it was confirmed."""
+    it was confirmed. A frame is (header stamp, frame_index)."""
     f = frames[['run_id', 'node', 'stamp', 't']].copy()
+    f['frame'] = frames['frame'] if 'frame' in frames else frame_index(frames)
     f['confirmed'] = node_conf
-    return f.groupby(['run_id', 'node', 'stamp'], sort=False).agg(
+    return f.groupby(['run_id', 'node', 'stamp', 'frame'], sort=False).agg(
         t=('t', 'min'), confirmed=('confirmed', 'any')).reset_index().sort_values('t')
+
+
+def logged_device_scores(run_frames):
+    """The device score D of every confirm_cctv1 frame with C2 true, one per
+    camera frame, in camera order (header stamp, then frame_index). All C2
+    records of one frame carry the same device score."""
+    f = run_frames.assign(frame=run_frames['frame'] if 'frame' in run_frames
+                          else frame_index(run_frames))   # index over all records, then filter
+    f = f[(f.node == 'confirm_cctv1') & f.C2.astype(bool)]
+    f = f.drop_duplicates(['stamp', 'frame']).sort_values(['stamp', 'frame'], kind='stable')
+    return f['D'].tolist()
 
 
 def escalation_times(conf_times, frame_count, start, end, sustained, data_end=math.inf):
@@ -287,6 +324,7 @@ def main():
     manifests = cli.manifest or [os.path.join(ROOT, 'evaluation', 'data', 'manifest.csv')]
     os.makedirs(cli.outdir, exist_ok=True)
     frames, runs = load(manifests, cli.cache)
+    frames['frame'] = frame_index(frames)   # records are in the recorder's order per run
     runs = runs.set_index('run_id', drop=False)
     md = ['# Offline extensions: deployment thresholds, sustained-confirmation rule, '
           'outcome vs truth\n',
@@ -311,12 +349,11 @@ def main():
     for run in runs.itertuples():
         seq, dropout_ok = replay_scores(runs.loc[run.run_id])
         replayed_pass = [s[1] for s in seq if s and s[0] == 'device' and s[1] > BASELINE_DEVICE]
-        logged = frames[(frames.run_id == run.run_id) & (frames.node == 'confirm_cctv1')
-                        & frames.C2.astype(bool)]
-        # injection order = camera frame order: sort by the frame's header
-        # stamp (unique per YOLO frame). recv_stamp only has the /clock
-        # resolution (0.1 s), so frames can tie on it.
-        logged = logged.drop_duplicates('stamp').sort_values('stamp')['D'].tolist()
+        # injection order = camera frame order: the frame's header stamp, then
+        # frame_index for two YOLO frames that share a stamp (until 2026-11-28
+        # this kept one record per stamp and so dropped such second frames).
+        # recv_stamp only has the /clock resolution (0.1 s), so frames can tie on it.
+        logged = logged_device_scores(frames[frames.run_id == run.run_id])
         n = min(len(replayed_pass), len(logged))
         exact = replayed_pass[:n] == logged[:n]
         # Otherwise the logged values must still be an exact, ordered
@@ -357,14 +394,16 @@ def main():
               f'{len(replay)}** runs. The logged D values equal the replayed scores above 0.6 bit for '
               f'bit and in order in **{ok_seq} / {len(replay)}** runs, and are an exact ordered '
               f'subsequence of them in **{ok_sub} / {len(replay)}** runs '
-              f'({int(replay.compared.sum())} values compared). The '
-              f'{int(skipped.injected_not_associated.sum())} replayed values missing from the logs '
-              f'(in {len(skipped)} runs) have no logged counterpart; this is consistent with '
-              f'injected devices the node did not associate with a person in that frame (C2 '
-              f'false, independent of the thresholds), not verified frame by frame. '
-              f'{int(replay.logged_after_last_heartbeat.sum())} logged values come after the final '
+              f'({int(replay.compared.sum())} values compared). '
+              + (f'{int(skipped.injected_not_associated.sum())} replayed values (in {len(skipped)} '
+                 f'runs) have no logged counterpart (check them with `check_noise_replay_gaps.py`). '
+                 if len(skipped) else 'Every replayed value has its logged counterpart. ')
+              + f'{int(replay.logged_after_last_heartbeat.sum())} logged values come after the final '
               f'1 Hz heartbeat and are not replayed. Note: `recv_stamp` has the /clock resolution '
-              f'(0.1 s), so replay order uses the camera header stamp. Details: `noise_replay.csv`.')
+              f'(0.1 s), so replay order uses the camera header stamp, and two YOLO frames that '
+              f'share a header stamp are told apart by the record order '
+              f'({int((frames.frame > 0).sum())} records belong to such second frames). '
+              f'Details: `noise_replay.csv`.')
 
     # baseline FSM replay (single confirmed frame) vs the real FSM
     ft = frame_table(frames, conf_b)

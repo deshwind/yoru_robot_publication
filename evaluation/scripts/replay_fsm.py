@@ -136,7 +136,11 @@ def read_stream(run_dir, events_topics):
                 d = json.loads(msg.data)
                 key = (d['node'], d['stamp'])
                 frame = frames_open.get(key)
-                if frame is None:   # first record of a frame: deliver it here
+                # A new frame starts at the first record at this stamp, or when a track
+                # appears again at it: two YOLO frames can share a header stamp (found
+                # 2026-11-28; until then the second frame was merged into the first).
+                # Same rule as offline_extensions.frame_index. Delivered at its first record.
+                if frame is None or d['track_id'] in frame['persons']:
                     frame = {'camera': camera_of(d['node'], events_topics), 'persons': []}
                     frames_open[key] = frame
                     stream.append(('frame', frame))

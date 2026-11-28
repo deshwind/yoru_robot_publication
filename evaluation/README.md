@@ -139,7 +139,7 @@ Batch progress while it runs: `grep -c status= evaluation/data/baseline_batch.lo
 
 ```bash
 PYTHONPATH=src/yoru_core:$PYTHONPATH python3 -m pytest src/yoru_core/test -q   # system (119)
-python3 -m pytest evaluation/tests -q                                           # evaluation scripts (104)
+python3 -m pytest evaluation/tests -q                                           # evaluation scripts (108)
 ```
 
 ## 6. Scripts
@@ -152,7 +152,7 @@ python3 -m pytest evaluation/tests -q                                           
 | `compare_repro.py` | run-by-run comparison of a run set with the baseline (same scenario and seed) → `runs.csv`, `summary.md`; used for the reproduction and the Phase C variant sets |
 | `replay_fsm.py` | drives the real FSM node over recorded inputs of baseline bags (Extension A validation); `--tag` takes a comma-separated list of run sets (e.g. `repro_wsl,baseline_wsl`) |
 | `compare_analyses.py` | pairs the bag-based analyses of a new run set (sensitivity, offline extensions, FSM replay) with the published ones, same scenario and seed (and camera) → `comparison.md`, `comparison_differences.csv` |
-| `check_noise_replay_gaps.py` | frame-by-frame check of the replayed device scores that the noise-replay validation of `offline_extensions.py` reports as missing from the logs |
+| `check_noise_replay_gaps.py` | frame-by-frame check of the replayed device scores that the noise-replay validation of `offline_extensions.py` reported as missing from the logs until 2026-11-28 (keeps that version's one-record-per-stamp alignment on purpose) |
 | `capture_pictures.py`, `make_storyboard.py`, `plot_run_topdown.py` | pictures of a documentation run, the storyboard figure, a top-down figure of a run from its bag |
 | `clock_probe.py`, `nav2_startup_failures.py` | diagnostics: wall-clock steps and stalls; why Nav2 did not come up in `nav2_not_ready` attempts |
 | `progress_status.py`, `after_campaign.sh`, `run_phase_c_session.sh`, `run_repro_wsl.sh` | watchdog snapshot; safety net that archives, commits, pushes and backs up when a campaign ends; one detached gentle session; the 45-run reproduction batch |
@@ -173,7 +173,7 @@ python3 -m pytest evaluation/tests -q                                           
 | `phase0_*.py`, `phase1_*`, `phase2_*` | evidence generators for those phases |
 | `extract_metrics.py`, `summarise.py` | Phase 5 metrics and tables |
 | `sensitivity_offline.py` | Phase 6: offline weight/threshold sensitivity from the logged frames → `evaluation/results/sensitivity/` |
-| `offline_extensions.py` | deployment thresholds, sustained-confirmation rule and outcome vs truth, from the logged frames → `evaluation/results/offline_extensions/` |
+| `offline_extensions.py` | deployment thresholds, sustained-confirmation rule and outcome vs truth, from the logged frames → `evaluation/results/offline_extensions/`; camera frames are (header stamp, `frame_index`), since two YOLO frames can share a stamp (fixed 2026-11-28) |
 | `check_actor_placement.py` | checks every valid run had its people inside the building after onset (the runner also checks each new run) |
 | `reconcile_counts.py` | checks the manifest, metrics and both offline analyses use the same runs and the same attempt of each run; failure rate → `evaluation/results/run_counts.md` |
 | `watchdog.sh` | health check of a running batch every 10 min → `evaluation/data/batch_watchdog.log` |
