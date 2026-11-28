@@ -139,7 +139,7 @@ Batch progress while it runs: `grep -c status= evaluation/data/baseline_batch.lo
 
 ```bash
 PYTHONPATH=src/yoru_core:$PYTHONPATH python3 -m pytest src/yoru_core/test -q   # system (119)
-python3 -m pytest evaluation/tests -q                                           # evaluation scripts (101)
+python3 -m pytest evaluation/tests -q                                           # evaluation scripts (104)
 ```
 
 ## 6. Scripts
@@ -150,7 +150,9 @@ python3 -m pytest evaluation/tests -q                                           
 | `gentle_batch.py` | laptop-safe sessions of `run_batch.py` runs (time budget, cool-downs, throttling stop, resume) |
 | `phase_c_summary.py` | Phase C statistics (paired exact tests, Wilson CIs), Markdown/LaTeX tables and the two Phase C paper figures, from the committed metrics |
 | `compare_repro.py` | run-by-run comparison of a run set with the baseline (same scenario and seed) → `runs.csv`, `summary.md`; used for the reproduction and the Phase C variant sets |
-| `replay_fsm.py` | drives the real FSM node over recorded inputs of baseline bags (Extension A validation) |
+| `replay_fsm.py` | drives the real FSM node over recorded inputs of baseline bags (Extension A validation); `--tag` takes a comma-separated list of run sets (e.g. `repro_wsl,baseline_wsl`) |
+| `compare_analyses.py` | pairs the bag-based analyses of a new run set (sensitivity, offline extensions, FSM replay) with the published ones, same scenario and seed (and camera) → `comparison.md`, `comparison_differences.csv` |
+| `check_noise_replay_gaps.py` | frame-by-frame check of the replayed device scores that the noise-replay validation of `offline_extensions.py` reports as missing from the logs |
 | `capture_pictures.py`, `make_storyboard.py`, `plot_run_topdown.py` | pictures of a documentation run, the storyboard figure, a top-down figure of a run from its bag |
 | `clock_probe.py`, `nav2_startup_failures.py` | diagnostics: wall-clock steps and stalls; why Nav2 did not come up in `nav2_not_ready` attempts |
 | `progress_status.py`, `after_campaign.sh`, `run_phase_c_session.sh`, `run_repro_wsl.sh` | watchdog snapshot; safety net that archives, commits, pushes and backs up when a campaign ends; one detached gentle session; the 45-run reproduction batch |

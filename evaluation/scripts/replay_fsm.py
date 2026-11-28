@@ -28,7 +28,7 @@ Checks (written to <outdir>/report.md):
     the recorded inputs (robot motion, scan, navigation) no longer follow
     from the replayed decisions, so this is a preview, not a result.
 
-Usage: python3 evaluation/scripts/replay_fsm.py [--manifest M] [--tag baseline]
+Usage: python3 evaluation/scripts/replay_fsm.py [--manifest M] [--tag baseline[,TAG...]]
        [--runs baseline/H/0,...] [--outdir evaluation/results/fsm_replay]
 """
 
@@ -247,7 +247,8 @@ def offline_s1(conf_times, frame_times, delay, clear):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--manifest', default=os.path.join(ROOT, 'evaluation', 'data', 'manifest.csv'))
-    ap.add_argument('--tag', default='baseline')
+    ap.add_argument('--tag', default='baseline',
+                    help='run set(s) to replay, comma-separated (e.g. repro_wsl,baseline_wsl)')
     ap.add_argument('--runs', help='comma-separated run ids (default: every ok run of the tag)')
     ap.add_argument('--sustained-events', default=os.path.join(
         ROOT, 'evaluation', 'results', 'offline_extensions', 'sustained_events.csv'))
@@ -256,7 +257,7 @@ def main():
 
     table = pd.read_csv(cli.manifest, dtype=str, keep_default_na=False)
     table = table.drop_duplicates('run_id', keep='last')
-    table = table[(table.tag == cli.tag) & (table.status == 'ok')]
+    table = table[table.tag.isin(cli.tag.split(',')) & (table.status == 'ok')]
     if cli.runs:
         table = table[table.run_id.isin(cli.runs.split(','))]
 
